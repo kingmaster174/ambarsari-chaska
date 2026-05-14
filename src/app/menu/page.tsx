@@ -7,44 +7,72 @@ const menuItems = [
   {
     name: "Kulhad Pizza",
     description: "Our signature dish - perfectly baked pizza served in a clay pot with irresistible cheese pull",
-    price: "From £8",
+    price: "£7.99",
     tag: "Signature",
+    image: "/menu-items/kulhadpizza.png",
   },
   {
     name: "Steamed Momos",
     description: "Handmade dumplings with blend of vegetables, steamed to perfection",
-    price: "From £6",
+    price: "£7.99",
     tag: "Popular",
+    image: "/menu-items/steamedmomos.png",
   },
   {
-    name: "Kulhad Chai",
-    description: "Traditional Indian tea served in authentic clay cups for genuine flavor",
-    price: "From £3",
+    name: "Fried Momos",
+    description: "Crispy golden exterior with soft interior, double-fried for perfect crunch",
+    price: "£7.99",
     tag: "",
+    image: "/menu-items/friedmomos.png",
+  },
+  {
+    name: "Cheese Burst Momos",
+    description: "Melted cheese center that stretches with every bite",
+    price: "£8.49",
+    tag: "",
+    image: "/menu-items/cheeseburstmomos.png",
+  },
+  {
+    name: "Kulhad Chai (Tandoori)",
+    description: "Traditional Indian tea served in super-heated clay cups for genuine smoky flavor",
+    price: "£3.99",
+    tag: "",
+    image: "/menu-items/kulhadchaitandoori.png",
   },
   {
     name: "Street Noodles",
-    description: "Authentic Asian-style noodles with vegetables and proprietary blend of spices",
-    price: "From £7",
+    description: "Authentic Hakka noodles with vegetables and wok-tossed char",
+    price: "£7.00",
     tag: "",
+    image: "/menu-items/hakkanoodle.png",
   },
   {
-    name: "Crispy Spring Rolls",
-    description: "Golden fried appetizers stuffed with vegetables and herbs",
-    price: "From £5",
+    name: "Veg Spring Rolls",
+    description: "Golden crispy rolls stuffed with vegetables and herbs",
+    price: "£6.49",
     tag: "",
+    image: "/menu-items/vegspringroll.png",
   },
   {
-    name: "Seasoned Fries",
-    description: "Crispy golden fries with our special blend of spices",
-    price: "From £4",
+    name: "Chicken Spring Rolls",
+    description: "Crispy rolls filled with seasoned chicken and vegetables",
+    price: "£7.49",
     tag: "",
+    image: "/menu-items/chickennoodlespringroll.png",
   },
   {
-    name: "Soft Drinks",
-    description: "Refreshing beverages to complement your meal",
-    price: "From £2",
+    name: "Masala Fries",
+    description: "Crispy golden fries seasoned with Indian spice blend",
+    price: "£3.99",
     tag: "",
+    image: "/menu-items/masalafries.png",
+  },
+  {
+    name: "Loaded Fries",
+    description: "Fries loaded with cheese, sauces, and toppings",
+    price: "£6.49",
+    tag: "",
+    image: "/menu-items/loadedfries.png",
   },
 ]
 
@@ -75,9 +103,17 @@ export default function MenuPage() {
             {menuItems.map((item) => (
               <Card
                 key={item.name}
-                className="bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#FFC000] hover:bg-[#222222] transition-all duration-300 p-0 overflow-hidden"
+                className="bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#FFC000] hover:bg-[#222222] transition-all duration-300 p-0 overflow-hidden group"
               >
-                <CardContent className="p-6 md:p-8">
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-transparent to-transparent opacity-80" />
+                </div>
+                <CardContent className="p-6 md:p-8 relative -mt-4">
                   <div className="flex justify-between items-start mb-4">
                     <CardTitle className="text-xl md:text-2xl text-white">
                       {item.name}
