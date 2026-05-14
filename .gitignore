@@ -52,10 +52,12 @@ next-env.d.ts
 # AI Planning/Reference Documents (internal only)
 # These are prompt dumps and research artifacts - not production docs
 # Move to docs/internal/ if you want to preserve them locally
+docs/
+research-docs/
 *.md
-
-# BUT keep essential project docs at root
-# (these are exceptions handled below with ! prefix if needed)
+# EXCEPT essential project docs (uncomment if needed):
+# !README.md
+# !SPEC.md
 
 # Generated/Cached Frames (Remotion, video renders)
 src/remotion/**/frames/
