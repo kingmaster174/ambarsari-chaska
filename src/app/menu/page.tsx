@@ -50,18 +50,18 @@ const menuItems = [
 
 export default function MenuPage() {
   return (
-    <div className="min-h-screen bg-black pt-24">
+    <div className="min-h-screen bg-black">
       {/* Hero */}
-      <section className="py-16 px-6 bg-gradient-to-b from-[#0a0a0a] to-black">
+      <section className="pt-48 md:pt-56 lg:pt-64 pb-20 px-8 md:px-16 lg:px-24 bg-gradient-to-b from-[#0a0a0a] to-black">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-6">
             Our Menu
           </p>
-          <h1 className="font-display text-6xl md:text-8xl uppercase text-white mb-6">
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase text-white mb-8 leading-[0.95]">
             Taste the<br />
             <span className="text-[#FFC000]">Authentic</span>
           </h1>
-          <p className="text-[#7D7D7D] text-lg max-w-2xl mx-auto">
+          <p className="text-[#8A8A8A] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Fresh vegetarian street food prepared with love and served with pride.
             Every dish tells a story of tradition and innovation.
           </p>
@@ -69,17 +69,17 @@ export default function MenuPage() {
       </section>
 
       {/* Menu Grid */}
-      <section className="py-16 px-6">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {menuItems.map((item) => (
               <Card
                 key={item.name}
-                className="bg-[#202020] border-[#333333] hover:border-[#FFC000] transition-all duration-300 p-0 overflow-hidden"
+                className="bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#FFC000] hover:bg-[#222222] transition-all duration-300 p-0 overflow-hidden"
               >
-                <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-3">
-                    <CardTitle className="text-2xl text-white">
+                <CardContent className="p-6 md:p-8">
+                  <div className="flex justify-between items-start mb-4">
+                    <CardTitle className="text-xl md:text-2xl text-white">
                       {item.name}
                     </CardTitle>
                     {item.tag && (
@@ -88,10 +88,10 @@ export default function MenuPage() {
                       </span>
                     )}
                   </div>
-                  <CardDescription className="text-[#7D7D7D] text-sm leading-relaxed mb-4">
+                  <CardDescription className="text-[#7A7A7A] text-sm md:text-base leading-relaxed mb-5">
                     {item.description}
                   </CardDescription>
-                  <p className="font-display text-lg text-[#FFC000]">{item.price}</p>
+                  <p className="font-display text-lg md:text-xl text-[#FFC000]">{item.price}</p>
                 </CardContent>
               </Card>
             ))}
@@ -100,16 +100,16 @@ export default function MenuPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl uppercase text-white mb-4">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24 bg-[#0a0a0a]">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl uppercase text-white leading-[0.95]">
             Want a Custom Menu?
           </h2>
-          <p className="text-[#7D7D7D] mb-8">
+          <p className="text-[#8A8A8A] text-base md:text-lg max-w-xl mx-auto">
             We can tailor our menu to suit your event requirements and dietary needs.
           </p>
-          <Link href="/contact">
-            <Button variant="default" size="lg">
+          <Link href="/contact" className="inline-block pt-4">
+            <Button variant="default" size="lg" className="px-8 py-3">
               Get in Touch
               <ChevronRight className="ml-2 w-5 h-5" />
             </Button>

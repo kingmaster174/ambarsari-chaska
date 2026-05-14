@@ -48,18 +48,18 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-black pt-24">
+    <div className="min-h-screen bg-black">
       {/* Hero */}
-      <section className="py-16 px-6 bg-gradient-to-b from-[#0a0a0a] to-black">
+      <section className="pt-48 md:pt-56 lg:pt-64 pb-20 px-8 md:px-16 lg:px-24 bg-gradient-to-b from-[#0a0a0a] to-black">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-6">
             Our Services
           </p>
-          <h1 className="font-display text-6xl md:text-8xl uppercase text-white mb-6">
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase text-white mb-8 leading-[0.95]">
             Catering<br />
             <span className="text-[#FFC000]">Excellence</span>
           </h1>
-          <p className="text-[#7D7D7D] text-lg max-w-2xl mx-auto">
+          <p className="text-[#8A8A8A] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             From intimate gatherings to large festivals, we bring authentic vegetarian
             street food to events across Birmingham and the West Midlands.
           </p>
@@ -67,22 +67,22 @@ export default function ServicesPage() {
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 px-6">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, index) => (
               <Card
                 key={service.title}
-                className="bg-[#202020] border-[#333333] hover:border-[#FFC000] transition-all duration-300 group"
+                className="bg-[#1A1A1A] border-[#2A2A2A] hover:border-[#FFC000] hover:bg-[#222222] transition-all duration-300 group"
               >
-                <CardContent className="p-6">
-                  <p className="font-display text-5xl text-[#202020] group-hover:text-[#FFC000]/20 transition-colors mb-4">
+                <CardContent className="p-6 md:p-8">
+                  <p className="font-display text-4xl md:text-5xl text-[#252525] group-hover:text-[#FFC000]/20 transition-colors mb-5">
                     {String(index + 1).padStart(2, "0")}
                   </p>
-                  <CardTitle className="text-2xl text-white mb-3">
+                  <CardTitle className="text-xl md:text-2xl text-white mb-3">
                     {service.title}
                   </CardTitle>
-                  <p className="text-[#7D7D7D] text-sm leading-relaxed">
+                  <p className="text-[#7A7A7A] text-sm md:text-base leading-relaxed">
                     {service.description}
                   </p>
                 </CardContent>
@@ -93,27 +93,27 @@ export default function ServicesPage() {
       </section>
 
       {/* Process Section */}
-      <section className="py-16 px-6 bg-[#0a0a0a]">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24 bg-[#0a0a0a]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 md:mb-16">
             <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
               Simple Process
             </p>
-            <h2 className="font-display text-5xl uppercase text-white">
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl uppercase text-white leading-[0.95]">
               How It Works
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
             {[
               { step: "01", title: "Contact Us", desc: "Reach out with your event details and requirements." },
               { step: "02", title: "Custom Quote", desc: "We create a tailored menu and pricing for your event." },
               { step: "03", title: "Enjoy", desc: "We handle everything - you just enjoy the food!" },
             ].map((item) => (
-              <div key={item.step} className="text-center">
-                <p className="font-display text-7xl text-[#FFC000] mb-4">{item.step}</p>
-                <h3 className="font-display text-2xl text-white mb-2">{item.title}</h3>
-                <p className="text-[#7D7D7D]">{item.desc}</p>
+              <div key={item.step} className="text-center space-y-4">
+                <p className="font-display text-6xl md:text-7xl text-[#FFC000]">{item.step}</p>
+                <h3 className="font-display text-2xl md:text-3xl text-white">{item.title}</h3>
+                <p className="text-[#8A8A8A] text-sm md:text-base leading-relaxed max-w-xs mx-auto">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -121,16 +121,16 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-black border-t border-[#202020]">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl uppercase text-white mb-4">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24 bg-black">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl uppercase text-white leading-[0.95]">
             Ready to Book?
           </h2>
-          <p className="text-[#7D7D7D] mb-8">
+          <p className="text-[#8A8A8A] text-base md:text-lg max-w-xl mx-auto">
             Get in touch for a custom quote tailored to your event.
           </p>
-          <Link href="/contact">
-            <Button variant="default" size="lg">
+          <Link href="/contact" className="inline-block pt-4">
+            <Button variant="default" size="lg" className="px-8 py-3">
               Get Your Quote
               <ChevronRight className="ml-2 w-5 h-5" />
             </Button>

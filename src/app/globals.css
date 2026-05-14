@@ -52,11 +52,11 @@
   --font-display: "Bebas Neue", system-ui, sans-serif;
 }
 
-* {
+/* * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
+} */
 
 html {
   scroll-behavior: smooth;
@@ -76,7 +76,12 @@ body {
   letter-spacing: 0.05em;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -84,7 +89,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Zero border-radius everywhere */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   border-radius: 0 !important;
 }
 

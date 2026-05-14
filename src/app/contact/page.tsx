@@ -36,18 +36,18 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black pt-24">
+    <div className="min-h-screen bg-black">
       {/* Hero */}
-      <section className="py-16 px-6 bg-gradient-to-b from-[#0a0a0a] to-black">
+      <section className="pt-48 md:pt-56 lg:pt-64 pb-20 px-8 md:px-16 lg:px-24 bg-gradient-to-b from-[#0a0a0a] to-black">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <p className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-6">
             Get in Touch
           </p>
-          <h1 className="font-display text-6xl md:text-8xl uppercase text-white mb-6">
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase text-white mb-8 leading-[0.95]">
             Let&apos;s Create<br />
             <span className="text-[#FFC000]">Together</span>
           </h1>
-          <p className="text-[#7D7D7D] text-lg max-w-2xl mx-auto">
+          <p className="text-[#8A8A8A] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Ready to elevate your next event with authentic vegetarian street food?
             Get in touch for a custom quote.
           </p>
@@ -55,24 +55,24 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-16 px-6">
+      <section className="py-16 md:py-24 px-8 md:px-16 lg:px-24">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Form */}
-            <div className="bg-[#202020] border border-[#333333] p-8">
+            <div className="bg-[#1A1A1A] border border-[#2A2A2A] p-6 md:p-8">
               {isSubmitted ? (
                 <div className="h-full flex items-center justify-center text-center">
                   <div>
                     <h3 className="font-display text-3xl text-[#FFC000] mb-4">
                       Thank You!
                     </h3>
-                    <p className="text-[#7D7D7D]">
+                    <p className="text-[#8A8A8A]">
                       We&apos;ve received your enquiry and will be in touch shortly.
                     </p>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <label
                       htmlFor="name"
@@ -87,12 +87,12 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                      className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                       placeholder="John Smith"
                     />
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <label
                         htmlFor="email"
@@ -107,7 +107,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                        className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                         placeholder="john@example.com"
                       />
                     </div>
@@ -124,13 +124,13 @@ export default function ContactPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                        className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                         placeholder="07700 900123"
                       />
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <label
                         htmlFor="eventType"
@@ -144,7 +144,7 @@ export default function ContactPage() {
                         value={formData.eventType}
                         onChange={handleChange}
                         required
-                        className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                        className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                       >
                         <option value="">Select event type</option>
                         <option value="birthday">Birthday Party</option>
@@ -169,7 +169,7 @@ export default function ContactPage() {
                         value={formData.eventDate}
                         onChange={handleChange}
                         required
-                        className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                        className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                       value={formData.guestCount}
                       onChange={handleChange}
                       min="10"
-                      className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors"
+                      className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors"
                       placeholder="50"
                     />
                   </div>
@@ -206,7 +206,7 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={handleChange}
                       rows={4}
-                      className="w-full bg-[#181818] border border-[#333333] text-white px-4 py-3 focus:border-[#FFC000] focus:outline-none transition-colors resize-none"
+                      className="w-full bg-[#151515] border border-[#333333] text-white px-4 py-3.5 focus:border-[#FFC000] focus:outline-none transition-colors resize-none"
                       placeholder="Tell us about your event..."
                     />
                   </div>
@@ -215,7 +215,7 @@ export default function ContactPage() {
                     type="submit"
                     variant="default"
                     size="lg"
-                    className="w-full"
+                    className="w-full mt-2"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Sending..." : "Send Enquiry"}
@@ -226,17 +226,17 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Info */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               <div>
-                <h2 className="font-display text-3xl uppercase text-white mb-6">
+                <h2 className="font-display text-2xl md:text-3xl uppercase text-white mb-6">
                   Contact Information
                 </h2>
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-start gap-4">
                     <MapPin className="w-6 h-6 text-[#FFC000] shrink-0 mt-1" />
                     <div>
                       <p className="font-display text-lg text-white">Address</p>
-                      <p className="text-[#7D7D7D]">
+                      <p className="text-[#8A8A8A]">
                         113 Stuarts Road<br />
                         Birmingham B33 8UX<br />
                         United Kingdom
@@ -248,7 +248,7 @@ export default function ContactPage() {
                     <Phone className="w-6 h-6 text-[#FFC000] shrink-0 mt-1" />
                     <div>
                       <p className="font-display text-lg text-white">Phone</p>
-                      <p className="text-[#7D7D7D]">Available upon request</p>
+                      <p className="text-[#8A8A8A]">Available upon request</p>
                     </div>
                   </div>
 
@@ -256,7 +256,7 @@ export default function ContactPage() {
                     <Mail className="w-6 h-6 text-[#FFC000] shrink-0 mt-1" />
                     <div>
                       <p className="font-display text-lg text-white">Email</p>
-                      <p className="text-[#7D7D7D]">Available upon request</p>
+                      <p className="text-[#8A8A8A]">Available upon request</p>
                     </div>
                   </div>
 
@@ -264,7 +264,7 @@ export default function ContactPage() {
                     <Clock className="w-6 h-6 text-[#FFC000] shrink-0 mt-1" />
                     <div>
                       <p className="font-display text-lg text-white">Response Time</p>
-                      <p className="text-[#7D7D7D]">
+                      <p className="text-[#8A8A8A]">
                         We typically respond within 24-48 hours
                       </p>
                     </div>
@@ -272,24 +272,24 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-[#202020] border border-[#333333] p-6">
+              <div className="bg-[#1A1A1A] border border-[#2A2A2A] p-6">
                 <h3 className="font-display text-xl uppercase text-white mb-4">
                   Quick Enquiry
                 </h3>
-                <p className="text-[#7D7D7D] text-sm mb-4">
+                <p className="text-[#8A8A8A] text-sm mb-4">
                   Not ready for a full form? Send us a quick message with your
                   basic event details and we&apos;ll get back to you with options.
                 </p>
-                <p className="text-[#7D7D7D] text-sm">
+                <p className="text-[#8A8A8A] text-sm">
                   We cover Birmingham, West Midlands, and wider UK for larger events.
                 </p>
               </div>
 
-              <div className="bg-[#202020] border border-[#333333] p-6">
+              <div className="bg-[#1A1A1A] border border-[#2A2A2A] p-6">
                 <h3 className="font-display text-xl uppercase text-[#FFC000] mb-3">
                   Company Details
                 </h3>
-                <p className="text-[#7D7D7D] text-sm">
+                <p className="text-[#8A8A8A] text-sm">
                   <strong className="text-white">Company:</strong> Ambarsari Chaska Ltd<br />
                   <strong className="text-white">Number:</strong> 16933213<br />
                   <strong className="text-white">Type:</strong> Private Limited Company<br />

@@ -22,20 +22,20 @@ const footerLinks = {
 
 export function Footer() {
   return (
-    <footer className="bg-black border-t border-[#202020]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="bg-black border-t border-[#252525]">
+      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <span className="font-display text-2xl tracking-wider text-white">
+              <span className="font-display text-xl md:text-2xl tracking-wider text-white">
                 AMBARSARI
               </span>
-              <span className="font-display text-2xl tracking-wider text-[#FFC000]">
+              <span className="font-display text-xl md:text-2xl tracking-wider text-[#FFC000]">
                 CHASKA
               </span>
             </div>
-            <p className="text-[#7D7D7D] text-sm leading-relaxed">
+            <p className="text-[#8A8A8A] text-sm leading-relaxed max-w-xs">
               Birmingham&apos;s Premier Vegetarian Street Food - bringing authentic
               taste of Indian street food to events across the West Midlands.
             </p>
@@ -44,7 +44,7 @@ export function Footer() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#7D7D7D] hover:text-[#FFC000] transition-colors"
+                className="text-[#8A8A8A] hover:text-[#FFC000] transition-colors p-2 hover:bg-white/5"
                 aria-label="Instagram"
               >
                 <Globe size={20} />
@@ -53,7 +53,7 @@ export function Footer() {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#7D7D7D] hover:text-[#FFC000] transition-colors"
+                className="text-[#8A8A8A] hover:text-[#FFC000] transition-colors p-2 hover:bg-white/5"
                 aria-label="Facebook"
               >
                 <Globe size={20} />
@@ -62,7 +62,7 @@ export function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#7D7D7D] hover:text-[#FFC000] transition-colors"
+                className="text-[#8A8A8A] hover:text-[#FFC000] transition-colors p-2 hover:bg-white/5"
                 aria-label="Twitter"
               >
                 <Globe size={20} />
@@ -71,16 +71,16 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <div className="space-y-5">
+            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000]">
               Quick Links
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerLinks.quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#7D7D7D] hover:text-white transition-colors text-sm"
+                    className="text-[#8A8A8A] hover:text-white transition-colors text-sm inline-block py-1"
                   >
                     {link.label}
                   </Link>
@@ -90,13 +90,13 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <div className="space-y-5">
+            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000]">
               Our Services
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerLinks.services.map((service) => (
-                <li key={service} className="text-[#7D7D7D] text-sm">
+                <li key={service} className="text-[#8A8A8A] text-sm py-1">
                   {service}
                 </li>
               ))}
@@ -104,20 +104,20 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000] mb-4">
+          <div className="space-y-5">
+            <h4 className="font-display text-sm uppercase tracking-widest text-[#FFC000]">
               Get in Touch
             </h4>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3 text-[#7D7D7D] text-sm">
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3 text-[#8A8A8A] text-sm">
                 <MapPin size={18} className="text-[#FFC000] shrink-0 mt-0.5" />
                 <span>113 Stuarts Road, Birmingham B33 8UX, UK</span>
               </li>
-              <li className="flex items-center gap-3 text-[#7D7D7D] text-sm">
+              <li className="flex items-center gap-3 text-[#8A8A8A] text-sm">
                 <Phone size={18} className="text-[#FFC000] shrink-0" />
                 <span>Contact for quote</span>
               </li>
-              <li className="flex items-center gap-3 text-[#7D7D7D] text-sm">
+              <li className="flex items-center gap-3 text-[#8A8A8A] text-sm">
                 <Mail size={18} className="text-[#FFC000] shrink-0" />
                 <span>Contact for inquiry</span>
               </li>
@@ -126,11 +126,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-[#202020] flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[#7D7D7D] text-xs">
+        <div className="mt-16 pt-8 border-t border-[#252525] flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-[#666666] text-xs">
             &copy; {new Date().getFullYear()} Ambarsari Chaska Ltd. All rights reserved.
           </p>
-          <p className="text-[#7D7D7D] text-xs">
+          <p className="text-[#666666] text-xs">
             Company No. 16933213 | Registered in England and Wales
           </p>
         </div>

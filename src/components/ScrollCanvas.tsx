@@ -1,8 +1,74 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useCallback } from "react"
 
-const TOTAL_FRAMES = 92
+const TOTAL_FRAMES = 100 // Total frames available
+
+// Text overlay sections with scroll visibility ranges
+const textOverlays = [
+  {
+    id: 1,
+    label: "AMBARSARI CHASKA",
+    headline: "Street Food,\nElevated.",
+    subtext: "Birmingham's Premier Vegetarian Street Food.",
+    start: 0,
+    end: 0.22,
+    position: "bottom-left" as const,
+  },
+  {
+    id: 2,
+    label: "THE CRAFT",
+    headline: "Fresh.\nAuthentic.\nUnforgettable.",
+    subtext: "Handmade with passion, served with pride.",
+    start: 0.30,
+    end: 0.55,
+    position: "top-right" as const,
+  },
+  {
+    id: 3,
+    label: "THE EXPERIENCE",
+    headline: "Crafted.\nNot Made.",
+    subtext: "Every dish tells a story of tradition.",
+    start: 0.60,
+    end: 0.78,
+    position: "center" as const,
+  },
+  {
+    id: 4,
+    label: "YOUR EVENT AWAITS",
+    headline: "Taste the\nTradition.",
+    subtext: "Book us for your next unforgettable event.",
+    start: 0.84,
+    end: 1.0,
+    position: "center" as const,
+  },
+]
+
+function getTextOpacity(progress: number, start: number, end: number): number {
+  const fadeRange = (end - start) * 0.15
+  const holdStart = start + fadeRange
+  const holdEnd = end - fadeRange
+
+  if (progress < start || progress > end) return 0
+  if (progress >= holdStart && progress <= holdEnd) return 1
+  if (progress < holdStart) {
+    return (progress - start) / fadeRange
+  }
+  return 1 - (progress - holdEnd) / fadeRange
+}
+
+function getPositionClasses(position: string): string {
+  switch (position) {
+    case "bottom-left":
+      return "left-[10%] bottom-[18%] text-left items-start"
+    case "top-right":
+      return "right-[8%] top-[22%] text-right items-end"
+    case "center":
+      return "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center items-center"
+    default:
+      return "left-[10%] bottom-[18%] text-left items-start"
+  }
+}
 
 export function ScrollCanvas() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -20,7 +86,7 @@ export function ScrollCanvas() {
         const frameNum = String(index).padStart(4, "0")
         img.src = `/frames/frame_${frameNum}.png`
         img.onload = () => resolve(img)
-        img.onerror = () => resolve(img) // Resolve anyway to not block
+        img.onerror = () => resolve(img)
       })
     }
 
@@ -35,6 +101,67 @@ export function ScrollCanvas() {
         setIsLoading(false)
       })
   }, [])
+
+  // Draw frame helper with CONTAIN scaling (show full video, not cropped)
+  const drawFrame = useCallback(() => {
+    if (!canvasRef.current || images.length === 0 || isLoading) return
+
+    const canvas = canvasRef.current
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const frameIndex = Math.min(currentFrame - 1, images.length - 1)
+    const img = images[frameIndex]
+    if (!img || !img.width) return
+
+    const dpr = window.devicePixelRatio || 1
+    const displayWidth = window.innerWidth
+    const displayHeight = window.innerHeight
+
+    canvas.width = displayWidth * dpr
+    canvas.height = displayHeight * dpr
+    canvas.style.width = `${displayWidth}px`
+    canvas.style.height = `${displayHeight}px`
+    ctx.scale(dpr, dpr)
+
+    const imgRatio = img.width / img.height
+    const canvasRatio = displayWidth / displayHeight
+
+    // Calculate dimensions to fit ENTIRE image within canvas (CONTAIN, not COVER)
+    let drawWidth: number
+    let drawHeight: number
+    let offsetX: number
+    let offsetY: number
+
+    if (imgRatio > canvasRatio) {
+      // Image is wider than canvas - fit to width
+      drawWidth = displayWidth * 0.95 // 95% to add breathing space
+      drawHeight = drawWidth / imgRatio
+      offsetX = (displayWidth - drawWidth) / 2
+      offsetY = (displayHeight - drawHeight) / 2
+    } else {
+      // Image is taller than canvas - fit to height
+      drawHeight = displayHeight * 0.95 // 95% to add breathing space
+      drawWidth = drawHeight * imgRatio
+      offsetX = (displayWidth - drawWidth) / 2
+      offsetY = (displayHeight - drawHeight) / 2
+    }
+
+    // Apply zoom effect: zoom out at start (scale down), zoom in during scroll
+    // At progress 0: scale 1.15 (zoomed out / smaller)
+    // At progress 1: scale 1.0 (normal)
+    const zoomScale = 1.15 - (scrollProgress * 0.15) // 1.15 -> 1.0
+
+    ctx.clearRect(0, 0, displayWidth, displayHeight)
+
+    // Save context, apply zoom transform, draw, restore
+    ctx.save()
+    ctx.translate(displayWidth / 2, displayHeight / 2)
+    ctx.scale(zoomScale, zoomScale)
+    ctx.translate(-displayWidth / 2, -displayHeight / 2)
+    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
+    ctx.restore()
+  }, [currentFrame, images, isLoading, scrollProgress])
 
   // Handle scroll and draw frame
   useEffect(() => {
@@ -63,46 +190,22 @@ export function ScrollCanvas() {
 
   // Draw current frame to canvas
   useEffect(() => {
-    if (!canvasRef.current || images.length === 0 || isLoading) return
+    drawFrame()
+  }, [drawFrame])
 
-    const canvas = canvasRef.current
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
-
-    const frameIndex = Math.min(currentFrame - 1, images.length - 1)
-    const img = images[frameIndex]
-    if (!img) return
-
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
-
-    const imgRatio = img.width / img.height
-    const canvasRatio = canvas.width / canvas.height
-
-    let drawWidth = canvas.width
-    let drawHeight = canvas.height
-    let offsetX = 0
-    let offsetY = 0
-
-    if (imgRatio > canvasRatio) {
-      drawHeight = canvas.height
-      drawWidth = canvas.height * imgRatio
-      offsetX = (canvas.width - drawWidth) / 2
-      offsetY = 0
-    } else {
-      drawWidth = canvas.width
-      drawHeight = canvas.width / imgRatio
-      offsetX = 0
-      offsetY = (canvas.height - drawHeight) / 2
+  // Handle window resize
+  useEffect(() => {
+    const handleResize = () => {
+      drawFrame()
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
-  }, [currentFrame, images, isLoading])
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [drawFrame])
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 bg-black flex items-center justify-center">
+      <div className="w-full bg-black flex items-center justify-center" style={{ height: "100vh" }}>
         <p className="font-display text-sm uppercase tracking-widest text-[#7D7D7D]">
           Preparing Experience...
         </p>
@@ -112,21 +215,94 @@ export function ScrollCanvas() {
 
   return (
     <div ref={containerRef} className="h-[500vh] relative">
-      {/* Fixed canvas for scroll animation */}
-      <div className="fixed inset-0 w-full h-screen -z-10">
-        <canvas ref={canvasRef} className="w-full h-full" />
+      {/* Sticky canvas container - pins during scroll, then naturally scrolls away */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        {/* Canvas with dark background */}
+        <div className="absolute inset-0 bg-black flex items-center justify-center">
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full block"
+          />
+        </div>
+
+        {/* Dark gradient overlay for text readability */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.6) 100%)`,
+          }}
+        />
+
+        {/* Text Overlays */}
+        {textOverlays.map((overlay) => {
+          const opacity = getTextOpacity(scrollProgress, overlay.start, overlay.end)
+          if (opacity <= 0.01) return null
+
+          const positionClasses = getPositionClasses(overlay.position)
+
+          return (
+            <div
+              key={overlay.id}
+              className={`absolute flex flex-col ${positionClasses} max-w-[80vw] md:max-w-[45vw]`}
+              style={{
+                opacity,
+                transition: "opacity 0.15s ease-out",
+                transform: overlay.position === "center"
+                  ? `translate(-50%, -50%) scale(${0.95 + opacity * 0.05})`
+                  : `scale(${0.95 + opacity * 0.05})`,
+              }}
+            >
+              {/* Label */}
+              <p className="font-display text-xs md:text-sm uppercase tracking-[0.3em] text-[#FFC000] mb-4 md:mb-6" style={{ textWrap: "balance" }}>
+                {overlay.label}
+              </p>
+
+              {/* Headline */}
+              <h2
+                className="font-display text-white leading-[0.92] uppercase"
+                style={{
+                  fontSize: "clamp(2.5rem, 7vw, 5rem)",
+                  letterSpacing: "-0.02em",
+                  textWrap: "balance",
+                }}
+              >
+                {overlay.headline.split("\n").map((line, i) => (
+                  <span key={i} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+
+              {/* Subtext */}
+              <p className="text-[#9A9A9A] text-sm md:text-base font-light mt-5 md:mt-8 max-w-md tracking-wide leading-relaxed" style={{ textWrap: "balance" }}>
+                {overlay.subtext}
+              </p>
+            </div>
+          )
+        })}
 
         {/* Scroll Progress Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <div className="w-32 h-1 bg-[#202020]">
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+          <div className="w-32 h-[2px] bg-[#303030] overflow-hidden">
             <div
               className="h-full bg-[#FFC000] transition-all duration-100"
               style={{ width: `${scrollProgress * 100}%` }}
             />
           </div>
-          <span className="font-display text-xs uppercase tracking-widest text-[#7D7D7D]">
+          <span className="font-display text-xs uppercase tracking-[0.2em] text-[#7D7D7D]">
             Scroll to Explore
           </span>
+        </div>
+
+        {/* Scroll hint - fades out after 5% */}
+        <div
+          className="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          style={{
+            opacity: Math.max(0, 1 - scrollProgress * 20),
+            transition: "opacity 0.3s ease",
+          }}
+        >
+          <div className="w-[1px] h-16 bg-gradient-to-b from-transparent via-[#FFC000] to-transparent animate-pulse" />
         </div>
       </div>
     </div>
