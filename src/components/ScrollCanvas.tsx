@@ -2,10 +2,22 @@
 
 import { useEffect, useRef, useState, useCallback } from "react"
 
-const TOTAL_FRAMES = 100 // Total frames available
+const TOTAL_FRAMES = 229 // Total frames available (half of 458 to prevent reverse video playback)
 
 // Text overlay sections with scroll visibility ranges
-const textOverlays = [
+type OverlayPosition = "bottom-left" | "top-right" | "center"
+
+interface TextOverlay {
+  id: number
+  label: string
+  headline: string
+  subtext: string
+  start: number
+  end: number
+  position: OverlayPosition
+}
+
+const textOverlays: TextOverlay[] = [
   {
     id: 1,
     label: "AMBARSARI CHASKA",
@@ -13,7 +25,7 @@ const textOverlays = [
     subtext: "Birmingham's Premier Vegetarian Street Food.",
     start: 0,
     end: 0.22,
-    position: "bottom-left" as const,
+    position: "bottom-left",
   },
   {
     id: 2,
@@ -22,7 +34,7 @@ const textOverlays = [
     subtext: "Handmade with passion, served with pride.",
     start: 0.30,
     end: 0.55,
-    position: "top-right" as const,
+    position: "top-right",
   },
   {
     id: 3,
@@ -31,7 +43,7 @@ const textOverlays = [
     subtext: "Every dish tells a story of tradition.",
     start: 0.60,
     end: 0.78,
-    position: "center" as const,
+    position: "bottom-left",
   },
   {
     id: 4,
@@ -40,7 +52,7 @@ const textOverlays = [
     subtext: "Book us for your next unforgettable event.",
     start: 0.84,
     end: 1.0,
-    position: "center" as const,
+    position: "top-right",
   },
 ]
 
@@ -135,13 +147,13 @@ export function ScrollCanvas() {
 
     if (imgRatio > canvasRatio) {
       // Image is wider than canvas - fit to width
-      drawWidth = displayWidth * 0.95 // 95% to add breathing space
+      drawWidth = displayWidth
       drawHeight = drawWidth / imgRatio
       offsetX = (displayWidth - drawWidth) / 2
       offsetY = (displayHeight - drawHeight) / 2
     } else {
       // Image is taller than canvas - fit to height
-      drawHeight = displayHeight * 0.95 // 95% to add breathing space
+      drawHeight = displayHeight
       drawWidth = drawHeight * imgRatio
       offsetX = (displayWidth - drawWidth) / 2
       offsetY = (displayHeight - drawHeight) / 2
@@ -214,7 +226,7 @@ export function ScrollCanvas() {
   }
 
   return (
-    <div ref={containerRef} className="h-[500vh] relative">
+    <div ref={containerRef} className="h-[1000vh] relative">
       {/* Sticky canvas container - pins during scroll, then naturally scrolls away */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Canvas with dark background */}
