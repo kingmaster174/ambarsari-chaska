@@ -59,9 +59,11 @@ export function Navbar() {
 
         {/* CTA Button with breathing space */}
         <div className="hidden lg:block ml-6">
-          <Button variant="default" size="default" className="px-6 py-2.5">
-            Get a Quote
-          </Button>
+          <Link href="/contact">
+            <Button variant="default" size="default" className="px-6 py-2.5">
+              Get a Quote
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -93,9 +95,11 @@ export function Navbar() {
             </li>
           ))}
           <li className="pt-5 mt-2 border-t border-white/10">
-            <Button variant="default" size="lg" className="w-full py-4">
-              Get a Quote
-            </Button>
+            <Link href="/contact" className="block">
+              <Button variant="default" size="lg" className="w-full py-4">
+                Get a Quote
+              </Button>
+            </Link>
           </li>
         </ul>
       </div>

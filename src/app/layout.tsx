@@ -3,6 +3,7 @@ import { Bebas_Neue, Inter } from "next/font/google"
 import "./globals.css"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
+import { ScrollProgress } from "@/components/ScrollProgress"
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -47,6 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bebasNeue.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-black text-white antialiased">
+        <ScrollProgress />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
